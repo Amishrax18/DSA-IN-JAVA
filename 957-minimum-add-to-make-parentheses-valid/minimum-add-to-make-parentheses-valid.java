@@ -1,21 +1,39 @@
 class Solution {
     public int minAddToMakeValid(String s) {
-        int open=0;
+        // int open=0;
+        // int additions=0;
+        // for(char ch: s.toCharArray()){
+        //     if(ch=='('){
+        //         open++;
+        //     }
+        //     else{
+        //         //ch=')'
+        //         if(open>0){
+        //             open--;
+        //         }
+        //         else{
+        //             additions++;
+        //         }
+        //     }
+        // }
+        // return open+additions;
         int additions=0;
-        for(char ch: s.toCharArray()){
+        Deque<Character> st = new ArrayDeque<>();
+        for(char ch : s.toCharArray()){
             if(ch=='('){
-                open++;
+                st.push(ch);
             }
             else{
                 //ch=')'
-                if(open>0){
-                    open--;
+                if(st.isEmpty()){
+                    additions++;
                 }
                 else{
-                    additions++;
+                    //opening brackets present hai
+                    st.pop();
                 }
             }
         }
-        return open+additions;
+        return additions+st.size();
     }
 }
