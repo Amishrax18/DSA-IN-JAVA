@@ -2,19 +2,23 @@ import java.util.*;
 
 class Solution {
     public List<String> buildArray(int[] target, int n) {
-        List<String> ans = new ArrayList<>();
-        int j = 0;
-
-        for (int i = 1; i <= n && j < target.length; i++) {
+        Deque<Integer> st= new ArrayDeque<>();
+        List<String> ans= new ArrayList<>();
+        int i=0;
+        for(int num=1;num<=n;num++){
+            st.push(num);
             ans.add("Push");
-
-            if (i == target[j]) {
-                j++;
-            } else {
+            if(num==target[i]){
+                i++;
+            }
+            else{
+                st.pop();
                 ans.add("Pop");
             }
+            if(i==target.length){
+                break;
+            }
         }
-
         return ans;
     }
 }
