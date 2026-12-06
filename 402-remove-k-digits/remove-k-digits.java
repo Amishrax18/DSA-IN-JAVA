@@ -1,27 +1,43 @@
 class Solution {
     public String removeKdigits(String num, int k) {
-        StringBuilder st = new StringBuilder();
+        Deque<Character> st= new ArrayDeque<>();
+        //apply monotonic stack pattern
 
-        for (char c : num.toCharArray()) {
-            while (k > 0 && st.length() > 0 && st.charAt(st.length() - 1) > c) {
-                st.deleteCharAt(st.length() - 1);
+        for(char ch: num.toCharArray()){
+            while( !st.isEmpty() && k>0 && st.peek()>ch){
+                st.pop();
                 k--;
+
             }
-            st.append(c);
+            //insert current element
+            st.push(ch);
+
         }
 
-        while (k > 0) {
-            st.deleteCharAt(st.length() - 1);
+        //step2 agr kuch removals still pending hai then take care of it
+        while(k>0 && !st.isEmpty()){
+            st.pop();
             k--;
         }
-
-        int i = 0;
-        while (i < st.length() && st.charAt(i) == '0') {
-            i++;
+        //step 3 build your ans string reverse it and remove leading zeroes
+        StringBuilder ans= new StringBuilder();
+        while(!st.isEmpty()){
+            ans.append(st.peek());
+            st.pop();
         }
+        ans.reverse();
+        //remove leadig zeroes
 
-        String ans = st.substring(i);
-
-        return ans.isEmpty() ? "0" : ans;
+        int index=0;
+        while(index<ans.length() && ans.charAt(index)=='0'){
+            index++;
+        }
+        String result=ans.substring(index);
+        if(result.length()==0){
+            return "0";
+        }
+        else{
+            return result;
+        }
     }
 }
