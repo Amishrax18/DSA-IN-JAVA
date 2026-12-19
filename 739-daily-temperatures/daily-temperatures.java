@@ -1,15 +1,25 @@
 class Solution {
     public int[] dailyTemperatures(int[] temperatures) {
-        int[] ans = new int[temperatures.length];
         Deque<Integer> st=new ArrayDeque<>();
-        for(int i=0;i<temperatures.length;i++){
-            while(!st.isEmpty() && temperatures[i]> temperatures[st.peek()]){
-                int previousDay=st.pop();
-                ans[previousDay]=i-previousDay;
+        int[] ans=new int[temperatures.length];
+        for(int i=temperatures.length-1;i>=0;i--){
+            while(st.size()>0 && temperatures[st.peek()]<=temperatures[i]){
+                st.pop();
             }
-            //after all this popping meko mujhe current temp to insert krna hi hai
+            if(st.isEmpty()){
+                ans[i]=0;
+            }
+            else{
+                //stack is not empty
+                //stack ke uper wala index warmer index hoga
+                ans[i]=st.peek()-i;
+            }
             st.push(i);
+
         }
         return ans;
+
+        ///brute force approach me hum aaray se kr sakte hai bas usme tc o(n2 ) aa jaayegi
+        
     }
 }
